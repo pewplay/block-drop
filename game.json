@@ -1,0 +1,68 @@
+{
+  "$schema": "https://raw.githubusercontent.com/pewplay/pewplay/main/schema/game.schema.json",
+  "title": "Block Drop",
+  "description": "Rotate and drop falling blocks to clear full rows in three modes: Marathon, Sprint and Ultra. Free Block Drop puzzle game in your browser.",
+  "about": "Block Drop is a falling-blocks puzzle in the classic style. Shapes made of four squares fall one at a time into a well ten columns wide, and you slide and rotate them so they fit together. Every time a horizontal row is completely filled it disappears, and everything above it drops down.\n\nClearing several rows with a single piece is worth far more than clearing them one by one, and four rows at once is the biggest prize of all. A ghost outline shows exactly where the current piece will land, the next three pieces are always visible, and you can put one piece on hold to swap it in later when it fits better.\n\nChoose Marathon to play as long as you can while the speed rises every ten lines, Sprint to clear forty lines in the fastest time, or Ultra to score as much as possible in two minutes. On phones you can swipe to move, tap to rotate and flick down to drop, or use the on-screen buttons.",
+  "howToPlay": "Move the falling piece left and right, rotate it and drop it into place. Fill a whole row from side to side to clear it. The game ends when the pieces stack up to the top. Use Hold to keep a piece for later.",
+  "controls": [
+    {
+      "input": "← / → · ↓",
+      "action": "Move · soft drop"
+    },
+    {
+      "input": "↑ / X · Z",
+      "action": "Rotate right · left"
+    },
+    {
+      "input": "Space",
+      "action": "Hard drop"
+    },
+    {
+      "input": "C / Shift",
+      "action": "Hold the piece"
+    },
+    {
+      "input": "Swipe / Tap",
+      "action": "Move, rotate and drop on touch screens"
+    }
+  ],
+  "tips": [
+    "Keep the stack flat and leave one column free for the long piece.",
+    "Use the ghost outline to place pieces precisely without waiting.",
+    "Hold the long piece until a four-row gap is ready.",
+    "In Sprint, hard drop every piece: soft drops waste time."
+  ],
+  "faq": [
+    {
+      "question": "Is Block Drop free to play?",
+      "answer": "Yes. Block Drop is free and runs in your browser with no download or account."
+    },
+    {
+      "question": "Can I play on a phone?",
+      "answer": "Yes. Swipe left and right to move, tap to rotate, swipe down to drop, or use the buttons at the bottom of the screen."
+    },
+    {
+      "question": "How does scoring work?",
+      "answer": "One to four rows give 100, 300, 500 and 800 points times the level. Back-to-back four-row clears and combos add bonuses, and dropping pieces adds a few points."
+    }
+  ],
+  "category": "Puzzle",
+  "tags": [
+    "block drop",
+    "falling blocks",
+    "puzzle",
+    "lines",
+    "arcade"
+  ],
+  "author": "PewPlay",
+  "playMode": "SinglePlayer",
+  "orientation": "any",
+  "cover": "cover.jpg",
+  "screenshots": [
+    "screenshots/1.jpg",
+    "screenshots/2.jpg",
+    "screenshots/3.jpg"
+  ],
+  "added": "2026-12-01",
+  "draft": false
+}
