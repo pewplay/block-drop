@@ -3,34 +3,72 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0a0f">
   <title>Block Drop</title>
+  <script src="ui/pewplay-theme.js"></script>
+  <link rel="stylesheet" href="ui/pewplay-ui.css">
   <link rel="stylesheet" href="style.css">
-  <style>:root { --bg: #0b1020; --accent: #5ad1ff; }</style>
 </head>
 <body>
-  <main id="game-container">
+  <main id="app">
     <canvas id="game" aria-label="Block Drop game area"></canvas>
 
     <div class="topbar">
-      <button id="pause-btn" class="icon-btn" type="button" aria-label="Pause"></button>
-      <button id="mute-btn" class="icon-btn" type="button" aria-label="Mute"></button>
+      <button id="btn-pause" class="pp-iconbtn" type="button" aria-label="Pause">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/></svg>
+      </button>
+      <button id="btn-sound" class="pp-iconbtn" type="button" aria-label="Sound on" aria-pressed="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="wave" d="M16 8.5a5 5 0 0 1 0 7" fill="none" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
     </div>
 
-    <!-- Menu / pausa / fine partita -->
-    <div id="overlay" class="overlay">
-      <div class="overlay-content">
-        <h1 id="overlay-title"></h1>
-        <p id="overlay-text"></p>
-        <div id="overlay-choices"></div>
-        <div id="overlay-buttons"></div>
+    <section id="start" class="pp-start" aria-labelledby="start-title">
+      <div class="pp-start-inner">
+        <header class="pp-start-head">
+          <svg class="pp-icon" viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="14" fill="#eef0f6"/><g stroke="#eef0f6" stroke-width="1.5"><rect x="20" y="7" width="8" height="8" rx="2" fill="#8b5cf6"/><rect x="12" y="15" width="8" height="8" rx="2" fill="#8b5cf6"/><rect x="20" y="15" width="8" height="8" rx="2" fill="#8b5cf6"/><rect x="28" y="15" width="8" height="8" rx="2" fill="#8b5cf6"/><rect x="8" y="37" width="8" height="8" rx="2" fill="#2f6fe4"/><rect x="8" y="29" width="8" height="8" rx="2" fill="#2f6fe4"/><rect x="16" y="37" width="8" height="8" rx="2" fill="#2f6fe4"/><rect x="24" y="37" width="8" height="8" rx="2" fill="#f2b632"/><rect x="24" y="29" width="8" height="8" rx="2" fill="#f2b632"/><rect x="32" y="37" width="8" height="8" rx="2" fill="#f2b632"/><rect x="32" y="29" width="8" height="8" rx="2" fill="#f2b632"/><rect x="40" y="37" width="8" height="8" rx="2" fill="#16b3c9"/><rect x="40" y="29" width="8" height="8" rx="2" fill="#16b3c9"/></g></svg>
+          <div>
+            <h1 id="start-title" class="pp-start-title">Block Drop</h1>
+            <p class="pp-start-lead">Rotate the falling blocks and fill whole rows to clear them.</p>
+          </div>
+        </header>
+        <div class="pp-modes">
+          <article class="pp-mode">
+            <svg class="pp-mode-art" viewBox="0 0 160 90" aria-hidden="true"><rect x="52" y="6" width="56" height="80" rx="6" fill="#ffffff" stroke="#c9c8d6"/><g stroke="#ffffff" stroke-width="1"><rect x="73" y="12" width="7" height="7" rx="1.5" fill="#8b5cf6"/><rect x="66" y="19" width="7" height="7" rx="1.5" fill="#8b5cf6"/><rect x="73" y="19" width="7" height="7" rx="1.5" fill="#8b5cf6"/><rect x="80" y="19" width="7" height="7" rx="1.5" fill="#8b5cf6"/><rect x="55" y="77" width="7" height="7" rx="1.5" fill="#2f6fe4"/><rect x="62" y="77" width="7" height="7" rx="1.5" fill="#2f6fe4"/><rect x="69" y="77" width="7" height="7" rx="1.5" fill="#f2b632"/><rect x="76" y="77" width="7" height="7" rx="1.5" fill="#f2b632"/><rect x="83" y="77" width="7" height="7" rx="1.5" fill="#e5484d"/><rect x="90" y="77" width="7" height="7" rx="1.5" fill="#e5484d"/><rect x="55" y="70" width="7" height="7" rx="1.5" fill="#2f6fe4"/><rect x="69" y="70" width="7" height="7" rx="1.5" fill="#f2b632"/><rect x="76" y="70" width="7" height="7" rx="1.5" fill="#f2b632"/><rect x="90" y="70" width="7" height="7" rx="1.5" fill="#e5484d"/><rect x="97" y="70" width="7" height="7" rx="1.5" fill="#16b3c9"/><rect x="97" y="77" width="7" height="7" rx="1.5" fill="#16b3c9"/><rect x="97" y="63" width="7" height="7" rx="1.5" fill="#16b3c9"/><rect x="97" y="56" width="7" height="7" rx="1.5" fill="#16b3c9"/></g><rect x="116" y="30" width="34" height="18" rx="9" fill="#161622"/><text x="133" y="42.5" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" font-weight="800" fill="#fff">LV 5</text></svg>
+            <h2 class="pp-mode-title">Marathon</h2>
+            <p class="pp-mode-text">Endless play. The blocks fall faster every 10 lines.</p>
+            <button id="btn-marathon" class="pp-btn primary" type="button">Play</button>
+          </article>
+          <article class="pp-mode">
+            <svg class="pp-mode-art" viewBox="0 0 160 90" aria-hidden="true"><rect x="52" y="6" width="56" height="80" rx="6" fill="#ffffff" stroke="#c9c8d6"/><g stroke="#ffffff" stroke-width="1"><rect x="55" y="77" width="7" height="7" rx="1.5" fill="#22a95b"/><rect x="62" y="77" width="7" height="7" rx="1.5" fill="#22a95b"/><rect x="69" y="77" width="7" height="7" rx="1.5" fill="#2f6fe4"/><rect x="76" y="77" width="7" height="7" rx="1.5" fill="#2f6fe4"/><rect x="83" y="77" width="7" height="7" rx="1.5" fill="#2f6fe4"/><rect x="90" y="77" width="7" height="7" rx="1.5" fill="#f08a2e"/><rect x="62" y="70" width="7" height="7" rx="1.5" fill="#22a95b"/><rect x="69" y="70" width="7" height="7" rx="1.5" fill="#22a95b"/><rect x="90" y="70" width="7" height="7" rx="1.5" fill="#f08a2e"/><rect x="83" y="63" width="7" height="7" rx="1.5" fill="#f08a2e"/><rect x="90" y="63" width="7" height="7" rx="1.5" fill="#f08a2e"/></g><rect x="114" y="30" width="40" height="18" rx="9" fill="#6a4af0"/><text x="134" y="42.5" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" font-weight="800" fill="#fff">40 L</text></svg>
+            <h2 class="pp-mode-title">Sprint</h2>
+            <p class="pp-mode-text">Clear 40 lines in the fastest time.</p>
+            <button id="btn-sprint" class="pp-btn primary" type="button">Play</button>
+          </article>
+          <article class="pp-mode">
+            <svg class="pp-mode-art" viewBox="0 0 160 90" aria-hidden="true"><rect x="52" y="6" width="56" height="80" rx="6" fill="#ffffff" stroke="#c9c8d6"/><g stroke="#ffffff" stroke-width="1"><rect x="76" y="30" width="7" height="7" rx="1.5" fill="#e5484d"/><rect x="83" y="30" width="7" height="7" rx="1.5" fill="#e5484d"/><rect x="83" y="37" width="7" height="7" rx="1.5" fill="#e5484d"/><rect x="90" y="37" width="7" height="7" rx="1.5" fill="#e5484d"/><rect x="55" y="77" width="7" height="7" rx="1.5" fill="#8b5cf6"/><rect x="62" y="77" width="7" height="7" rx="1.5" fill="#8b5cf6"/><rect x="69" y="77" width="7" height="7" rx="1.5" fill="#16b3c9"/><rect x="76" y="77" width="7" height="7" rx="1.5" fill="#16b3c9"/><rect x="83" y="77" width="7" height="7" rx="1.5" fill="#16b3c9"/><rect x="90" y="77" width="7" height="7" rx="1.5" fill="#16b3c9"/><rect x="62" y="70" width="7" height="7" rx="1.5" fill="#8b5cf6"/></g><circle cx="133" cy="39" r="15" fill="#161622"/><text x="133" y="42.5" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" font-weight="800" fill="#fff">2:00</text></svg>
+            <h2 class="pp-mode-title">Ultra</h2>
+            <p class="pp-mode-text">Score as much as you can in two minutes.</p>
+            <button id="btn-ultra" class="pp-btn primary" type="button">Play</button>
+          </article>
+        </div>
+        <p id="record" class="pp-start-foot"></p>
+      </div>
+    </section>
+
+    <div id="overlay" class="pp-overlay hidden">
+      <div class="pp-panel" role="dialog" aria-labelledby="ov-name">
+        <div class="pp-head">
+          <svg class="pp-icon" viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="14" fill="#eef0f6"/><g stroke="#eef0f6" stroke-width="1.5"><rect x="20" y="7" width="8" height="8" rx="2" fill="#8b5cf6"/><rect x="12" y="15" width="8" height="8" rx="2" fill="#8b5cf6"/><rect x="20" y="15" width="8" height="8" rx="2" fill="#8b5cf6"/><rect x="28" y="15" width="8" height="8" rx="2" fill="#8b5cf6"/><rect x="8" y="37" width="8" height="8" rx="2" fill="#2f6fe4"/><rect x="8" y="29" width="8" height="8" rx="2" fill="#2f6fe4"/><rect x="16" y="37" width="8" height="8" rx="2" fill="#2f6fe4"/><rect x="24" y="37" width="8" height="8" rx="2" fill="#f2b632"/><rect x="24" y="29" width="8" height="8" rx="2" fill="#f2b632"/><rect x="32" y="37" width="8" height="8" rx="2" fill="#f2b632"/><rect x="32" y="29" width="8" height="8" rx="2" fill="#f2b632"/><rect x="40" y="37" width="8" height="8" rx="2" fill="#16b3c9"/><rect x="40" y="29" width="8" height="8" rx="2" fill="#16b3c9"/></g></svg>
+          <div id="ov-title" class="pp-eyebrow"></div>
+          <h1 id="ov-name" class="pp-title">Block Drop</h1>
+        </div>
+        <p id="ov-text" class="pp-text"></p>
+        <div id="actions" class="pp-actions"></div>
       </div>
     </div>
   </main>
 
-  <!-- Percorsi SEMPRE relativi: il gioco viene pubblicato in /<nome-repo>/play/ -->
-  <script>window.PP_INFO = {"howToPlay": "Move the falling piece left and right, rotate it and drop it into place. Fill a whole row from side to side to clear it. The game ends when the pieces stack up to the top. Use Hold to keep a piece for later.", "controls": [{"input": "← / → · ↓", "action": "Move · soft drop"}, {"input": "↑ / X · Z", "action": "Rotate right · left"}, {"input": "Space", "action": "Hard drop"}, {"input": "C / Shift", "action": "Hold the piece"}, {"input": "Swipe / Tap", "action": "Move, rotate and drop on touch screens"}], "tips": ["Keep the stack flat and leave one column free for the long piece.", "Use the ghost outline to place pieces precisely without waiting.", "Hold the long piece until a four-row gap is ready.", "In Sprint, hard drop every piece: soft drops waste time."]};</script>
   <script src="kit.js"></script>
-  <script src="art.js"></script>
   <script src="game.js"></script>
 </body>
 </html>

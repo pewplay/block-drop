@@ -1,16 +1,20 @@
 {
   "$schema": "https://raw.githubusercontent.com/pewplay/pewplay/main/schema/game.schema.json",
   "title": "Block Drop",
-  "description": "Rotate and drop falling blocks to clear full rows in three modes: Marathon, Sprint and Ultra. Free Block Drop puzzle game in your browser.",
-  "about": "Block Drop is a falling-blocks puzzle in the classic style. Shapes made of four squares fall one at a time into a well ten columns wide, and you slide and rotate them so they fit together. Every time a horizontal row is completely filled it disappears, and everything above it drops down.\n\nClearing several rows with a single piece is worth far more than clearing them one by one, and four rows at once is the biggest prize of all. A ghost outline shows exactly where the current piece will land, the next three pieces are always visible, and you can put one piece on hold to swap it in later when it fits better.\n\nChoose Marathon to play as long as you can while the speed rises every ten lines, Sprint to clear forty lines in the fastest time, or Ultra to score as much as possible in two minutes. On phones you can swipe to move, tap to rotate and flick down to drop, or use the on-screen buttons.",
-  "howToPlay": "Move the falling piece left and right, rotate it and drop it into place. Fill a whole row from side to side to clear it. The game ends when the pieces stack up to the top. Use Hold to keep a piece for later.",
+  "description": "Rotate and drop falling blocks to clear full rows in Marathon, Sprint and Ultra. Free block puzzle game in your browser, on desktop and phone.",
+  "about": "Block Drop is a falling-blocks puzzle with a clean, modern look. Shapes made of four squares fall one at a time into a well ten columns wide, and you slide and rotate them so they fit together. Every time a horizontal row is completely filled it disappears, and everything above it drops down.\n\nClearing several rows with a single piece is worth far more than clearing them one by one, and four rows at once is the biggest prize of all. A ghost outline shows exactly where the current piece will land, the next three pieces are always visible, and you can put one piece on hold to swap it in later when it fits better.\n\nPick a mode on the start screen: Marathon to play as long as you can while the speed rises every ten lines, Sprint to clear forty lines in the fastest time, or Ultra to score as much as possible in two minutes. Your best result in each mode is saved. The game follows the light or dark theme of the site, and on phones large on-screen buttons sit under the well, with swipe and tap gestures as a shortcut.",
+  "howToPlay": "Choose Marathon, Sprint or Ultra. Move the falling piece left and right, rotate it and drop it into place. Fill a whole row from side to side to clear it. The game ends when the pieces stack up to the top. Use Hold to keep a piece for later.",
   "controls": [
     {
-      "input": "← / → · ↓",
-      "action": "Move · soft drop"
+      "input": "← / → (A / D)",
+      "action": "Move the piece"
     },
     {
-      "input": "↑ / X · Z",
+      "input": "↓ (S)",
+      "action": "Soft drop"
+    },
+    {
+      "input": "↑ / X / W · Z",
       "action": "Rotate right · left"
     },
     {
@@ -22,15 +26,20 @@
       "action": "Hold the piece"
     },
     {
-      "input": "Swipe / Tap",
-      "action": "Move, rotate and drop on touch screens"
+      "input": "Esc / P",
+      "action": "Pause"
+    },
+    {
+      "input": "Touch buttons / swipe / tap",
+      "action": "Move, rotate, hold and drop on phones and tablets"
     }
   ],
   "tips": [
     "Keep the stack flat and leave one column free for the long piece.",
     "Use the ghost outline to place pieces precisely without waiting.",
     "Hold the long piece until a four-row gap is ready.",
-    "In Sprint, hard drop every piece: soft drops waste time."
+    "In Sprint, hard drop every piece: soft drops waste time.",
+    "Back-to-back four-row clears earn a 50% bonus."
   ],
   "faq": [
     {
@@ -39,7 +48,11 @@
     },
     {
       "question": "Can I play on a phone?",
-      "answer": "Yes. Swipe left and right to move, tap to rotate, swipe down to drop, or use the buttons at the bottom of the screen."
+      "answer": "Yes. Big buttons under the well move, rotate, hold and drop the piece. You can also swipe left and right to move, tap to rotate, swipe down to drop and swipe up to hold."
+    },
+    {
+      "question": "What are the three modes?",
+      "answer": "Marathon is endless and gets faster every ten lines, Sprint times how fast you clear forty lines, and Ultra gives you two minutes to score as many points as possible."
     },
     {
       "question": "How does scoring work?",
@@ -52,16 +65,17 @@
     "falling blocks",
     "puzzle",
     "lines",
-    "arcade"
+    "arcade",
+    "sprint"
   ],
   "author": "PewPlay",
   "playMode": "SinglePlayer",
   "orientation": "any",
-  "cover": "cover.jpg",
+  "cover": "cover.png",
   "screenshots": [
-    "screenshots/1.jpg",
-    "screenshots/2.jpg",
-    "screenshots/3.jpg"
+    "screenshots/1.png",
+    "screenshots/2.png",
+    "screenshots/3.png"
   ],
   "added": "2026-12-01",
   "draft": false
