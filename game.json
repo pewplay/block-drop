@@ -1,9 +1,9 @@
 {
   "$schema": "https://raw.githubusercontent.com/pewplay/pewplay/main/schema/game.schema.json",
   "title": "Block Drop",
-  "description": "Rotate and drop falling blocks to clear full rows in Marathon, Sprint and Ultra. Free block puzzle game in your browser, on desktop and phone.",
-  "about": "Block Drop is a falling-blocks puzzle with a clean, modern look. Shapes made of four squares fall one at a time into a well ten columns wide, and you slide and rotate them so they fit together. Every time a horizontal row is completely filled it disappears, and everything above it drops down.\n\nClearing several rows with a single piece is worth far more than clearing them one by one, and four rows at once is the biggest prize of all. A ghost outline shows exactly where the current piece will land, the next three pieces are always visible, and you can put one piece on hold to swap it in later when it fits better.\n\nPick a mode on the start screen: Marathon to play as long as you can while the speed rises every ten lines, Sprint to clear forty lines in the fastest time, or Ultra to score as much as possible in two minutes. Your best result in each mode is saved. The game follows the light or dark theme of the site, and on phones large on-screen buttons sit under the well, with swipe and tap gestures as a shortcut.",
-  "howToPlay": "Choose Marathon, Sprint or Ultra. Move the falling piece left and right, rotate it and drop it into place. Fill a whole row from side to side to clear it. The game ends when the pieces stack up to the top. Use Hold to keep a piece for later.",
+  "description": "Drop and rotate falling blocks to clear rows: Marathon, Sprint and Ultra, or a versus that sends garbage to the computer, a friend or online.",
+  "about": "Block Drop is a falling-blocks puzzle with a clean, modern look. Shapes made of four squares fall one at a time into a well ten columns wide, and you slide and rotate them so they fit together. Every time a horizontal row is completely filled it disappears, and everything above it drops down. A ghost outline shows where the piece will land, the next pieces are always visible, and you can put one piece on hold to swap it in later.\n\nPlay alone in three modes: Marathon to last as long as you can while the speed rises every ten lines, Sprint to clear forty lines in the fastest time, or Ultra to score as much as possible in two minutes. Your best result in each mode is saved.\n\nOr play a versus with two wells side by side. Clearing two or more rows at once sends garbage rows with a single gap into your rival's well, and rows you clear also cancel the garbage that is coming your way. Whoever stacks up to the top loses the round; the match is best of three. Challenge the computer at Easy, Normal or Hard, play a friend on the same keyboard or phone, or play online with a code or a quick match. The game follows the light or dark theme of the site, and on phones each player gets big on-screen buttons.",
+  "howToPlay": "Move and rotate the falling piece and drop it into place. Fill a whole row from side to side to clear it; the game ends when the pieces stack up to the top. In a versus, clear two or more rows at once to send garbage rows to your rival: the first to top out loses the round, and two rounds win the match.",
   "controls": [
     {
       "input": "← / → (A / D)",
@@ -26,20 +26,28 @@
       "action": "Hold the piece"
     },
     {
-      "input": "Esc / P",
-      "action": "Pause"
+      "input": "W A S D, Q, E, Space",
+      "action": "Player 1 in 2 players: move and soft drop, rotate (W, Q), hold (E), hard drop (Space)"
     },
     {
-      "input": "Touch buttons / swipe / tap",
-      "action": "Move, rotate, hold and drop on phones and tablets"
+      "input": "Arrows, . / Enter",
+      "action": "Player 2 in 2 players: move and soft drop, rotate (↑, .), hold (/), hard drop (Enter)"
+    },
+    {
+      "input": "On-screen buttons",
+      "action": "Pad to move, soft drop and rotate, plus Drop and Hold, on phones and tablets (each player has their own in 2 players)"
+    },
+    {
+      "input": "Esc / P",
+      "action": "Pause"
     }
   ],
   "tips": [
     "Keep the stack flat and leave one column free for the long piece.",
     "Use the ghost outline to place pieces precisely without waiting.",
-    "Hold the long piece until a four-row gap is ready.",
-    "In Sprint, hard drop every piece: soft drops waste time.",
-    "Back-to-back four-row clears earn a 50% bonus."
+    "In a versus, clearing rows also cancels the garbage shown on the red bar beside your well.",
+    "Four rows at once send four garbage rows: save the long piece for it.",
+    "In Sprint, hard drop every piece: soft drops waste time."
   ],
   "faq": [
     {
@@ -48,15 +56,19 @@
     },
     {
       "question": "Can I play on a phone?",
-      "answer": "Yes. Big buttons under the well move, rotate, hold and drop the piece. You can also swipe left and right to move, tap to rotate, swipe down to drop and swipe up to hold."
+      "answer": "Yes. Big on-screen buttons under or beside the well move, rotate, hold and drop the piece. When you play alone you can also swipe to move, tap to rotate and swipe down to drop."
     },
     {
-      "question": "What are the three modes?",
-      "answer": "Marathon is endless and gets faster every ten lines, Sprint times how fast you clear forty lines, and Ultra gives you two minutes to score as many points as possible."
+      "question": "How do I play Block Drop online?",
+      "answer": "Choose Online on the start screen. Create a match and share the six-letter code with a friend, join a friend's match with their code, or pick Quick match to play the next person who is waiting. Each player has their own well and garbage rows travel between you. There is no chat."
     },
     {
-      "question": "How does scoring work?",
-      "answer": "One to four rows give 100, 300, 500 and 800 points times the level. Back-to-back four-row clears and combos add bonuses, and dropping pieces adds a few points."
+      "question": "Can two players play on the same device?",
+      "answer": "Yes. Choose 2 players: Player 1 uses W A S D, Q, E and Space, Player 2 uses the arrows, Period, Slash and Enter. On a phone or tablet each player gets their own buttons, Player 1 on the left and Player 2 on the right."
+    },
+    {
+      "question": "How does garbage work in a versus?",
+      "answer": "Two rows cleared at once send one garbage row, three send two and four send four. Garbage rows have one gap and push your stack up when your next piece lands, unless you cancel them by clearing rows first."
     }
   ],
   "category": "Puzzle",
@@ -64,12 +76,12 @@
     "block drop",
     "falling blocks",
     "puzzle",
-    "lines",
     "arcade",
-    "sprint"
+    "multiplayer",
+    "versus"
   ],
   "author": "PewPlay",
-  "playMode": "SinglePlayer",
+  "playMode": "Both",
   "orientation": "any",
   "cover": "cover.png",
   "screenshots": [

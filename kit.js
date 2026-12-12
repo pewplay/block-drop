@@ -242,6 +242,7 @@
   PP.restart = () => PP.start(PP.game.lastOpts);
   PP.pause = () => {
     if (PP.state !== 'playing') return;
+    if (PP.game.pause && PP.game.pause()) return;   // il gioco gestisce da sé la pausa (es. partita online)
     PP.state = 'paused';
     PP.keys = {};
     PP.panel('Paused', PP.game.pauseText ? PP.game.pauseText() : '', [
@@ -335,6 +336,7 @@
     PP.time += dt;
     const g = PP.game;
     if (PP.state === 'playing' && g.update) g.update(dt);
+    if (g.tick) g.tick(dt);                             // lavoro che continua anche in pausa (rete)
     if (PP.state !== 'paused') updateFx(dt);
     ctx.save();
     if (PP.shake > 0) ctx.translate((Math.random() - 0.5) * PP.shake, (Math.random() - 0.5) * PP.shake);
