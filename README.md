@@ -8,6 +8,8 @@ Drop and rotate falling blocks to clear rows: Marathon, Sprint and Ultra, or a v
 
 Move and rotate the falling piece and drop it into place. Fill a whole row from side to side to clear it; the game ends when the pieces stack up to the top. In a versus, clear two or more rows at once to send garbage rows to your rival: the first to top out loses the round, and two rounds win the match.
 
+The mode sits top-left, the big scoreboard top-centre and the red fullscreen button top-right; online, a mini ping readout sits bottom-left. Warm cream, teal and coral in the light theme, deep teal in the dark theme.
+
 | Input | Action |
 |---|---|
 | ← / → (A / D) | Move the piece |
@@ -17,8 +19,8 @@ Move and rotate the falling piece and drop it into place. Fill a whole row from 
 | C / Shift | Hold the piece |
 | W A S D, Q, E, Space | Player 1 in 2 players: move and soft drop, rotate (W, Q), hold (E), hard drop (Space) |
 | Arrows, . / Enter | Player 2 in 2 players: move and soft drop, rotate (↑, .), hold (/), hard drop (Enter) |
-| On-screen buttons | Pad to move, soft drop and rotate, plus Drop and Hold, on phones and tablets (each player has their own in 2 players) |
-| Esc / P | Pause |
+| Touch pad + DROP / HOLD | Ghost pad to move, soft drop and rotate, plus DROP and HOLD buttons, on phones and tablets (each player has their own in 2 players); alone or online you can also swipe to move, tap to rotate and flick down to drop |
+| Esc / P | Pause (in fullscreen, Esc first exits fullscreen) |
 
 ## Run it locally
 

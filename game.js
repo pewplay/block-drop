@@ -7,7 +7,10 @@
 //  righe-spazzatura all'avversario; contro il computer, in due sullo
 //  stesso dispositivo oppure online (modulo comune multiplayer/: ognuno
 //  simula il proprio pozzo, l'host decide inizio e fine dei round).
-//  Campo piatto e pulito, tema chiaro/scuro del sito.
+//  Zero-bar HUD: mode panel top-left, big scoreboard top-centre, red
+//  fullscreen + pause/sound top-right (also in the menu), mini ping
+//  bottom-left (online only). Warm cream + teal/coral identity, deep
+//  teal in the dark theme. Touch pad ghost-semitransparent at rest.
 // ================================================================
 (function () {
   'use strict';
@@ -23,22 +26,24 @@
     S: [[1, 0], [2, 0], [0, 1], [1, 1]], Z: [[0, 0], [1, 0], [1, 1], [2, 1]], J: [[0, 0], [0, 1], [1, 1], [2, 1]], L: [[2, 0], [0, 1], [1, 1], [2, 1]],
   };
   const TYPES = Object.keys(SHAPES);
-  const COLOR = { I: '#16b3c9', O: '#f2b632', T: '#8b5cf6', S: '#22a95b', Z: '#e5484d', J: '#2f6fe4', L: '#f08a2e' };
+  const COLOR = { I: '#16b3c9', O: '#f2b632', T: '#e05299', S: '#22a95b', Z: '#e5484d', J: '#2f6fe4', L: '#f08a2e' };
   const KICKS = [[0, 0], [-1, 0], [1, 0], [0, -1], [-2, 0], [2, 0], [0, 1]];
 
   // colori che cambiano con il tema del sito (chiaro / scuro)
   const THEMES = {
     dark: {
-      bg: '#0a0a0f', well: '#14141d', wellEdge: '#2c2c3b', grid: 'rgba(255,255,255,.045)', panel: '#14141d', panelEdge: '#252532',
-      label: '#8e8ea3', value: '#f2f2f7', btn: '#1c1c27', btnEdge: '#2c2c3b', btnOn: '#34344a', btnText: '#f2f2f7', flash: '#ffffff', big: '#f2b632',
-      text: '#f2f2f7', muted: '#a1a1b3', chip: '#1d1d29', chipLine: '#34344a', garbage: '#5d5d70', warn: '#ff6b6f', dim: 'rgba(10,10,15,.6)',
-      dot: ['#3ccf7e', '#5aa6ff'], dotFill: ['#3ccf7e', '#5aa6ff'], onDot: '#0a0a0f', pingG: '#3ccf8e', pingY: '#e6b422', pingR: '#ff6b6f',
+      bg: '#0d2b33', bg2: '#10363f', well: '#123a44', wellEdge: '#2a5a66', grid: 'rgba(255,255,255,.05)', panel: '#123a44', panelEdge: '#2a5a66',
+      label: '#a8c8c4', value: '#f4fbfa', btn: '#174854', btnEdge: '#2a5a66', btnOn: '#1f6070', btnText: '#f4fbfa', flash: '#fff3c4', big: '#ffb340',
+      text: '#f4fbfa', muted: '#a8c8c4', chip: '#174854', chipLine: '#2a5a66', garbage: '#6f8a8d', warn: '#ff6b6f', dim: 'rgba(13,43,51,.62)',
+      dot: ['#3ccf7e', '#5aa6ff'], dotFill: ['#3ccf7e', '#5aa6ff'], onDot: '#0d2b33', pingG: '#3ccf8e', pingY: '#e6b422', pingR: '#ff6b6f',
+      deco: 'rgba(255,255,255,.05)',
     },
     light: {
-      bg: '#f7f7fa', well: '#ffffff', wellEdge: '#d6d5df', grid: 'rgba(22,22,34,.055)', panel: '#ffffff', panelEdge: '#e2e1e8',
-      label: '#5f5f73', value: '#161622', btn: '#ffffff', btnEdge: '#d6d5df', btnOn: '#e9e7f3', btnText: '#161622', flash: '#d9d2fb', big: '#6a4af0',
-      text: '#161622', muted: '#5f5f73', chip: '#ffffff', chipLine: '#d6d5df', garbage: '#a9a8b8', warn: '#c22f33', dim: 'rgba(247,247,250,.62)',
+      bg: '#fdf3df', bg2: '#fbe8c8', well: '#fffaf0', wellEdge: '#d8c9a8', grid: 'rgba(33,50,58,.06)', panel: '#fffaf0', panelEdge: '#e3d5b8',
+      label: '#7a6a4f', value: '#21323a', btn: '#fffaf0', btnEdge: '#d8c9a8', btnOn: '#f3e2bc', btnText: '#21323a', flash: '#ffe9a8', big: '#d94f30',
+      text: '#21323a', muted: '#7a6a4f', chip: '#fffaf0', chipLine: '#d8c9a8', garbage: '#9a8f7a', warn: '#c22f33', dim: 'rgba(253,243,223,.62)',
       dot: ['#1d8a4c', '#1f63c7'], dotFill: ['#17733f', '#1f63c7'], onDot: '#ffffff', pingG: '#16794f', pingY: '#8a6100', pingR: '#c22f33',
+      deco: 'rgba(14,124,134,.07)',
     },
   };
   let COL = THEMES.dark;
@@ -138,7 +143,7 @@
       const label = ['', 'Single', 'Double', 'Triple', 'Quad!'][n];
       if (g) {
         PP.floatText(`${label}${b.combo > 0 ? `  combo ${b.combo}` : ''}`, g.fx + g.fw / 2, g.fy + full[0] * g.c, quad ? COL.big : COL.value, Math.round((quad ? 26 : 18) * Math.min(1, g.c / 24) + 4));
-        for (const y of full) PP.burst(g.fx + g.fw / 2, g.fy + (y + 0.5) * g.c, ['#16b3c9', '#f2b632', '#8b5cf6'], 12, 240 * Math.min(1, g.c / 26), 3, 0.55, 0);
+        for (const y of full) PP.burst(g.fx + g.fw / 2, g.fy + (y + 0.5) * g.c, ['#16b3c9', '#f2b632', '#e05299'], 12, 240 * Math.min(1, g.c / 26), 3, 0.55, 0);
       }
       if (audible(b)) sfx.tone(quad ? 880 : 640, 0.12, 'triangle', 0.1);
       if (play === 'solo') {
@@ -701,7 +706,9 @@
   //  dai lati e 16 px dall'alto. Sul telefono si provano più disposizioni
   //  dei comandi e si tiene quella che lascia il pozzo più grande.
   // ════════════════════════════════════════════════
-  const EDGE = 16, CTRL_SIDE = 24, CTRL_BOTTOM = 26, GAP = 14, HEAD_X = 24, TOP = 72, LAB = 22;
+  const EDGE = 16, CTRL_SIDE = 24, CTRL_BOTTOM = 26, GAP = 14, HEAD_X = 24, LAB = 22;
+  // spazio in alto per modo/scoreboard/pulsanti (in verticale lo scoreboard è in seconda riga)
+  const topReserve = () => (PP.W <= 640 ? 150 : 94);
   let SAFE = { t: 0, r: 0, b: 0, l: 0 };
   function readSafe() {
     const d = document.createElement('div');
@@ -752,19 +759,13 @@
     readSafe();
     const W = PP.W, H = PP.H, S = SAFE;
     const bottomY = H - S.b - EDGE;
-    const full = { x: S.l + EDGE, y: S.t + TOP, w: W - S.l - S.r - EDGE * 2, h: bottomY - S.t - TOP };
-    // il pozzo può salire fino in alto se sta tra la barra in alto a sinistra e i pulsanti a destra
-    const hudR = S.l + HEAD_X + (versus() ? 250 : 170) + GAP, btnL = W - S.r - 24 - 96 - GAP;
-    const tall = A => ({ ...A, y: S.t + EDGE, h: A.h + TOP - EDGE });
+    const full = { x: S.l + EDGE, y: S.t + topReserve(), w: W - S.l - S.r - EDGE * 2, h: bottomY - S.t - topReserve() };
     const cands = [];
     const add = (A, ctrls) => {
-      for (const area of [A, tall(A)]) {
-        if (area.w < 60 || area.h < 60) continue;
-        const f = bestFit(area);
-        const d = f.kind === 'solo' ? soloDims(f.c) : vsDims(f.c, f.kind);
-        if (area !== A) { const x0 = area.x + (area.w - d.w) / 2; if (x0 < hudR || x0 + d.w > btnL) continue; }
-        cands.push({ area, ctrls, fit: f, d });
-      }
+      if (A.w < 60 || A.h < 60) return;
+      const f = bestFit(A);
+      const d = f.kind === 'solo' ? soloDims(f.c) : vsDims(f.c, f.kind);
+      cands.push({ area: A, ctrls, fit: f, d });
     };
     if (!n) add(full, []);
     else {
@@ -772,7 +773,7 @@
       const bottom = rr => H - S.b - CTRL_BOTTOM - rr;
       const above = top => ({ ...full, h: top - GAP - full.y });
       if (n === 1) {
-        const r = clamp(Math.round(Math.min(W, H) * 0.14), 46, 66), rd = clamp(Math.round(r * 0.78), 34, 50), ra = clamp(Math.round(r * 0.56), 28, 36);
+        const r = clamp(Math.round(Math.min(W, H) * 0.115), 40, 54), rd = clamp(Math.round(r * 0.76), 32, 42), ra = clamp(Math.round(r * 0.56), 26, 32);
         // croce a sinistra; a destra "Drop" grande, "Hold" accanto, rotazione a sinistra sopra
         const cluster = (cx, by) => {
           const drop = { k: 'drop', who: 0, x: cx - rd, y: by - rd, r: rd };
@@ -790,7 +791,7 @@
         add({ ...full, x: x0, w: x1 - x0 }, [pad, ...acts]);
       } else {
         // due giocatori: ognuno croce + Drop + Hold, P1 a sinistra e P2 a destra (mai uno sopra e uno sotto)
-        const r = clamp(Math.round(Math.min(W, H) * 0.13), 46, 60), rd = 30, ra = 28;
+        const r = clamp(Math.round(Math.min(W, H) * 0.11), 40, 52), rd = 28, ra = 26;
         const by = H - S.b - CTRL_BOTTOM;
         const sideSet = (who, beside) => {
           const sgn = who === 0 ? 1 : -1, edgeX = who === 0 ? S.l + CTRL_SIDE : W - S.r - CTRL_SIDE;
@@ -833,7 +834,7 @@
     if (!versus() && !touchUI && W >= 820 && H >= 400) {
       // desktop: riserva e punti a sinistra, prossimi a destra
       readSafe();
-      const top = SAFE.t + EDGE + 4, bot = SAFE.b + EDGE + 4;
+      const top = SAFE.t + topReserve(), bot = SAFE.b + EDGE + 4;
       const c = Math.floor(Math.min((H - top - bot) / ROWS, (W - 380) / COLS, 40));
       const fx = Math.round(W / 2 - c * COLS / 2), fy = top + Math.max(0, Math.floor((H - top - bot - c * ROWS) / 2));
       geo = { kind: 'wide', ctrls: [], boards: [{ fx, fy, c, fw: c * COLS, fh: c * ROWS }] };
@@ -937,23 +938,43 @@
       : mode === 2 ? [['Time left', fmt(Math.max(0, 120 - timer))], ['Score', num(b.score)], ['Lines', b.lines]]
         : [['Score', num(b.score)], ['Level', b.level], ['Lines', b.lines]];
   }
-  function drawSoloHud(ctx, b) {
-    const st = soloStats(b);
-    const hx = SAFE.l + HEAD_X, hy = SAFE.t + 16;
-    PP.text(`${st[0][1]}`, hx, hy + 14, 24, COL.text, 'left', 800);
-    PP.text(`${st[1][0]} ${st[1][1]} · ${st[2][0]} ${st[2][1]}`, hx, hy + 40, 12, COL.muted, 'left', 700);
-  }
   function drawSoloWide(ctx, b, g) {
     const W = PP.W;
     const pw = Math.min(130, (W - g.fw) / 2 - 40), s = Math.min(22, pw / 5.2);
     const rx = g.fx + g.fw + 22, lx = g.fx - 22 - pw;
-    box(ctx, rx, g.fy - 4, pw, pw * 2.3, 'Next');
-    b.queue.forEach((t, i) => mini(ctx, t, rx + pw / 2, g.fy + 46 + i * pw * 0.68, i ? s * 0.8 : s));
-    const hh = pw * 0.85;
+    const nh = Math.round(pw * 2.9);
+    box(ctx, rx, g.fy - 4, pw, nh, 'Next');
+    b.queue.forEach((t, i) => mini(ctx, t, rx + pw / 2, g.fy + 52 + i * pw * 0.86, i ? s * 0.85 : s));
+    // sotto Next: quanto valgono le righe (per livello)
+    const sy = g.fy - 4 + nh + 14, sh = g.fy + g.fh + 4 - sy;
+    if (sh > 90) {
+      box(ctx, rx, sy, pw, sh, 'Rows');
+      [['Single', '100'], ['Double', '300'], ['Triple', '500'], ['Quad!', '800']].forEach(([k, v], i) => {
+        const y = sy + 44 + i * Math.min(30, (sh - 58) / 4);
+        PP.text(k, rx + 14, y, 12.5, COL.value, 'left', 700);
+        PP.text(v, rx + pw - 14, y, 12.5, COL.muted, 'right', 700);
+      });
+      PP.text('× level', rx + pw / 2, sy + sh - 16, 11.5, COL.muted, 'center', 600);
+    }
+    const hh = pw * 0.95;
     box(ctx, lx, g.fy - 4, pw, hh, 'Hold');
     if (b.hold) mini(ctx, b.hold, lx + pw / 2, g.fy - 4 + hh / 2 + 8, s, b.canHold ? 1 : 0.4);
     holdHit = { x: lx, y: g.fy - 4, w: pw, h: hh };
-    soloStats(b).forEach(([k, v], i) => { const y = g.fy - 4 + hh + 14 + i * 64; box(ctx, lx, y, pw, 56, k); PP.text(`${v}`, lx + pw / 2, y + 36, 19, COL.value, 'center', 800); });
+    // i numeri stanno nello scoreboard in alto al centro; sotto Hold, un promemoria dei tasti
+    const ty = g.fy - 4 + hh + 14, kh = 142;
+    box(ctx, lx, ty, pw, kh, 'Keys');
+    [['← →', 'move'], ['↑ / Z', 'rotate'], ['Space', 'drop'], ['C', 'hold']].forEach(([k, v], i) => {
+      PP.text(k, lx + 14, ty + 42 + i * 25, 12.5, COL.value, 'left', 800);
+      PP.text(v, lx + pw - 14, ty + 42 + i * 25, 12.5, COL.muted, 'right', 600);
+    });
+    // sotto Keys: come funziona il versus, riempie la colonna
+    const vy = ty + kh + 14, vh = g.fy + g.fh + 4 - vy;
+    if (vh > 90) {
+      box(ctx, lx, vy, pw, vh, 'Versus');
+      ['Clear 2+ rows', 'to send garbage', 'rows to your', 'rival. Clearing', 'also cancels', 'garbage coming', 'your way.'].forEach((line, i) => {
+        PP.text(line, lx + pw / 2, vy + 42 + i * 21, 12.5, COL.muted, 'center', 600);
+      });
+    }
   }
 
   function drawVsSide(ctx, b, g, i) {
@@ -980,11 +1001,11 @@
     }
     // righe in arrivo: barra rossa accanto al pozzo
     const pend = b.remote ? (b.pend || 0) : pendingTotal(b);
-    ctx.fillStyle = COL.panel; ctx.beginPath(); ctx.roundRect(g.mx, g.fy - 4, g.m, g.fh + 8, g.m / 2); ctx.fill();
+    ctx.fillStyle = COL.panel; ctx.beginPath(); ctx.roundRect(g.mx, g.fy - 4, g.m, g.fh + 8, Math.min(6, g.m / 3)); ctx.fill();
     ctx.strokeStyle = COL.panelEdge; ctx.lineWidth = 1; ctx.stroke();
     if (pend) {
       const h = Math.min(g.fh, pend * g.c);
-      ctx.fillStyle = COL.warn; ctx.beginPath(); ctx.roundRect(g.mx + 1.5, g.fy + g.fh - h, g.m - 3, h, (g.m - 3) / 2); ctx.fill();
+      ctx.fillStyle = COL.warn; ctx.beginPath(); ctx.roundRect(g.mx + 1.5, g.fy + g.fh - h, g.m - 3, h, Math.min(5, (g.m - 3) / 3)); ctx.fill();
     }
     // nome e righe mandate sopra il pozzo
     const name = pname(i, g.fw < 150 && play === 'duo');
@@ -997,41 +1018,9 @@
     const sz = size || 12;
     ctx.font = `800 ${sz}px ${PP.FONT}`;
     const w = ctx.measureText(label).width + 18, h = sz + 12;
-    PP.rr(x - w / 2, y - h / 2, w, h, h / 2); ctx.fillStyle = COL.chip; ctx.fill();
+    PP.rr(x - w / 2, y - h / 2, w, h, 8); ctx.fillStyle = COL.chip; ctx.fill();
     ctx.lineWidth = 2; ctx.strokeStyle = color || COL.chipLine; ctx.stroke();
     PP.text(label, x, y + 1, sz, COL.text, 'center', 800);
-  }
-
-  function drawVsHud(ctx) {
-    const hx = SAFE.l + HEAD_X, hy = SAFE.t + 16;
-    let x = hx;
-    const y = hy + 12;
-    const roomW = PP.W - SAFE.r - 24 - 96 - 12 - hx;       // spazio fino ai pulsanti in alto a destra
-    ctx.font = `800 16px ${PP.FONT}`;
-    const short = ctx.measureText(`${pname(0)}: 0   ${pname(1)}: 0`).width + 48 > roomW;
-    for (const i of [0, 1]) {
-      PP.circle(x + 6, y, 6, COL.dot[i]);
-      const lab = `${pname(i, short)}: ${D.wins[i]}`;
-      PP.text(lab, x + 18, y + 1, 16, COL.text, 'left', 800);
-      ctx.font = `800 16px ${PP.FONT}`;
-      x += 18 + ctx.measureText(lab).width + 18;
-    }
-    const secs = Math.ceil(D.left);
-    const tl = `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}`;
-    let line2 = `Round ${D.round} · ${tl} · best of 3`;
-    let ptxt = '', pcol = COL.muted;
-    if (play === 'online' && net && net.rtt) {
-      const ms = Math.round(net.rtt);
-      ptxt = `Ping ${ms} ms${net.direct ? ' · direct' : ''}`;
-      pcol = ms <= 100 ? COL.pingG : ms <= 200 ? COL.pingY : COL.pingR;
-    }
-    ctx.font = `700 12px ${PP.FONT}`;
-    const fitsLine = () => ctx.measureText(line2).width + (ptxt ? 14 + ctx.measureText(ptxt).width : 0) <= roomW;
-    if (!fitsLine()) line2 = `Round ${D.round} · ${tl}`;        // la riga si accorcia invece di andare a capo
-    if (!fitsLine() && ptxt) ptxt = `${Math.round(net.rtt)} ms`;
-    PP.text(line2, hx, hy + 36, 12, COL.muted, 'left', 700);
-    ctx.font = `700 12px ${PP.FONT}`;
-    if (ptxt) PP.text(ptxt, hx + ctx.measureText(line2).width + 14, hy + 36, 12, pcol, 'left', 700);
   }
 
   function drawBanner(ctx) {
@@ -1053,7 +1042,7 @@
     ctx.font = `800 ${sz}px ${PP.FONT}`;
     while (sz > 12 && ctx.measureText(msg).width + 36 > M.w - 8) { sz--; ctx.font = `800 ${sz}px ${PP.FONT}`; }
     const w = Math.min(M.w - 8, ctx.measureText(msg).width + 40);
-    PP.rr(M.x - w / 2, M.y - 24, w, 48, 16); ctx.fillStyle = COL.chip; ctx.fill();
+    PP.rr(M.x - w / 2, M.y - 24, w, 48, 10); ctx.fillStyle = COL.chip; ctx.fill();
     ctx.lineWidth = 1.5; ctx.strokeStyle = COL.chipLine; ctx.stroke();
     PP.text(msg, M.x, M.y + 1, sz, COL.text, 'center', 800);
   }
@@ -1071,7 +1060,6 @@
       }
     });
     PP.drawFx();
-    drawVsHud(ctx);
     drawBanner(ctx);
   }
 
@@ -1094,9 +1082,12 @@
     if (PP.state !== 'playing' && fingers.size) releaseAll();     // pausa: niente pulsanti rimasti premuti
     if (!geo.ctrls || !geo.ctrls.length || PP.state === 'menu') return;
     for (const k of geo.ctrls) {
-      const accent = play === 'solo' ? '#6a4af0' : COL.dotFill[k.who];
+      const accent = play === 'solo' ? '#0e7c86' : COL.dotFill[k.who];
       const onAccent = play === 'solo' ? '#ffffff' : COL.onDot;
       const on = held(k.who, k.k);
+      // poco invasivi: fantasma semitrasparente a riposo, pieni solo premuti
+      const active = on || (k.k === 'pad' && padState.has(k.who));
+      ctx.globalAlpha = active ? 0.96 : 0.34;
       if (k.k === 'pad') {
         PP.circle(k.x, k.y, k.r, COL.btn);
         ctx.lineWidth = 2; ctx.strokeStyle = COL.chipLine; ctx.beginPath(); ctx.arc(k.x, k.y, k.r, 0, Math.PI * 2); ctx.stroke();
@@ -1111,6 +1102,7 @@
           PP.circle(k.x, k.y, k.r * 0.24, accent);
           PP.text(`${k.who + 1}`, k.x, k.y + 1, Math.round(k.r * 0.26), onAccent, 'center', 800);
         } else PP.circle(k.x, k.y, k.r * 0.13, accent);
+        ctx.globalAlpha = 1;
         continue;
       }
       const isDrop = k.k === 'drop';
@@ -1118,16 +1110,34 @@
       ctx.lineWidth = 2; ctx.strokeStyle = isDrop ? accent : COL.chipLine; ctx.beginPath(); ctx.arc(k.x, k.y, k.r, 0, Math.PI * 2); ctx.stroke();
       if (k.k === 'rotl') glyph(ctx, 'rotl', k.x, k.y, k.r * 0.55, COL.btnText);
       else {
-        const label = isDrop ? 'Drop' : 'Hold';
+        const label = isDrop ? 'DROP' : 'HOLD';
         const col = isDrop ? (on ? COL.btnText : onAccent) : COL.btnText;
-        PP.text(label, k.x, k.y + 1, Math.round(clamp(k.r * 0.34, 11, 15)), col, 'center', 800);
+        PP.text(label, k.x, k.y + 1, Math.round(clamp(k.r * 0.32, 10, 14)), col, 'center', 800);
       }
+      ctx.globalAlpha = 1;
     }
   }
 
   let holdHit = null;
+  // sfondo: gradiente caldo + blocchi fantasma che cadono ai lati (deterministici)
+  const DECO = [[0.06,0.22,34,'#16b3c9'],[0.1,0.55,24,'#f2b632'],[0.05,0.8,28,'#e05299'],[0.16,0.36,18,'#22a95b'],
+    [0.93,0.26,30,'#f08a2e'],[0.89,0.6,22,'#2f6fe4'],[0.95,0.82,26,'#e5484d'],[0.84,0.42,16,'#16b3c9'],
+    [0.24,0.12,16,'#f2b632'],[0.76,0.1,18,'#e05299']];
+  function drawBg(ctx, W, H) {
+    const g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, COL.bg); g.addColorStop(1, COL.bg2);
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    for (const [fx, fy, s, col] of DECO) {
+      ctx.globalAlpha = 0.13; ctx.fillStyle = col;
+      ctx.beginPath(); ctx.roundRect(fx * W - s / 2, fy * H - s / 2, s, s, s * 0.18); ctx.fill();
+      ctx.globalAlpha = 0.08;
+      ctx.beginPath(); ctx.roundRect(fx * W - s / 2, fy * H + s * 0.9, s, s, s * 0.18); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
   function draw(ctx, W, H) {
-    ctx.fillStyle = COL.bg; ctx.fillRect(0, 0, W, H);
+    drawBg(ctx, W, H);
+    syncHud();
     if (PP.state === 'menu') return;
     layout();
     if (versus() && D) { drawVersus(ctx); drawCtrls(ctx); return; }
@@ -1135,7 +1145,7 @@
     const g = bgeo(0);
     drawWell(ctx, solo, g, null);
     if (geo.kind === 'wide') drawSoloWide(ctx, solo, g);
-    else { drawSoloSide(ctx, solo, g); drawSoloHud(ctx, solo); }
+    else drawSoloSide(ctx, solo, g);
     PP.drawFx();
     drawCtrls(ctx);
   }
@@ -1298,6 +1308,77 @@
     b.level = mode === 0 ? Math.floor(b.lines / 10) + 1 : 1; timer = [0, 95, 240, 20][n] || 0;
     b.hold = n ? 'T' : null; if (b.cur) b.cur.y = n === 2 ? 3 : 2;
   }
+
+  // ════════════════════════════════════════════════
+  //  HUD DOM: modalità alto-sinistra, scoreboard grande alto-centro,
+  //  ping mini basso-sinistra solo online. Niente pillole, niente chip.
+  // ════════════════════════════════════════════════
+  const $id = id => document.getElementById(id);
+  const hudMode = $id('hud-mode'), hudModeName = $id('hud-mode-name'), hudModeSub = $id('hud-mode-sub');
+  const scoreEl = $id('scoreboard'), pingEl = $id('ping'), pingMs = $id('ping-ms');
+  const sbNames = [$id('sb-name-1'), $id('sb-name-2'), $id('sb-name-3')];
+  const sbVals = [$id('sb-val-1'), $id('sb-val-2'), $id('sb-val-3')];
+  let hudCache = '';
+  function syncHud() {
+    const inGame = PP.state !== 'menu';
+    hudMode.classList.toggle('hidden', !inGame);
+    scoreEl.classList.toggle('hidden', !inGame);
+    const ping = inGame && play === 'online' && net && net.rtt;
+    pingEl.classList.toggle('hidden', !ping);
+    if (ping) {
+      const ms = Math.round(net.rtt);
+      pingMs.textContent = ms + ' ms';
+      pingEl.className = ms <= 100 ? '' : ms <= 200 ? 'warn' : 'bad';
+    }
+    if (!inGame) { hudCache = ''; return; }
+    let name, sub, cells;
+    if (!versus()) {
+      name = MODES[mode];
+      sub = ['Clear rows · speed rises', 'Clear 40 lines fast', 'Two minutes · max score'][mode];
+      cells = solo ? soloStats(solo) : [['Score', 0], ['Level', 1], ['Lines', 0]];
+    } else {
+      name = play === 'cpu' ? 'vs Computer' : play === 'duo' ? '2 players' : 'Online';
+      sub = (play === 'cpu' ? LEVELS[level] + ' · ' : '') + 'Best of 3 rounds';
+      const secs = D ? Math.ceil(D.left) : 90;
+      cells = D ? [[pname(0), D.wins[0]], [`Round ${D.round}`, `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}`], [pname(1), D.wins[1]]]
+                : [['You', 0], ['Round 1', '1:30'], ['Rival', 0]];
+    }
+    const key = name + '|' + sub + '|' + cells.flat().join('|') + '|' + versus();
+    if (key === hudCache) return;
+    hudCache = key;
+    hudModeName.textContent = name;
+    hudModeSub.textContent = sub;
+    scoreEl.classList.toggle('versus', versus());
+    cells.forEach(([k, v], i) => { sbNames[i].textContent = k; sbVals[i].textContent = v; });
+  }
+
+  // ── fullscreen: pulsante rosso dentro il gioco, anche in menu ──
+  // Safari iPhone non ha il fullscreen degli elementi: pulsante nascosto.
+  // Se la richiesta viene rifiutata (iframe senza allowfullscreen) si nasconde.
+  const btnFs = $id('btn-fullscreen');
+  function fsElement() { return document.fullscreenElement || document.webkitFullscreenElement || null; }
+  function fsSupported() {
+    const el = document.documentElement;
+    return !!((document.fullscreenEnabled || document.webkitFullscreenEnabled) &&
+              (el.requestFullscreen || el.webkitRequestFullscreen));
+  }
+  function syncFs() { btnFs.setAttribute('aria-label', fsElement() ? 'Exit fullscreen' : 'Enter fullscreen'); }
+  if (!fsSupported()) btnFs.classList.add('hidden');
+  document.addEventListener('fullscreenchange', syncFs);
+  document.addEventListener('webkitfullscreenchange', syncFs);
+  btnFs.addEventListener('pointerdown', e => e.stopPropagation());
+  btnFs.addEventListener('click', e => {
+    e.stopPropagation(); btnFs.blur();
+    try {
+      let pr;
+      if (fsElement()) pr = document.exitFullscreen ? document.exitFullscreen() : document.webkitExitFullscreen();
+      else {
+        const el = document.documentElement;
+        pr = el.requestFullscreen ? el.requestFullscreen() : el.webkitRequestFullscreen();
+      }
+      if (pr && pr.catch) pr.catch(() => btnFs.classList.add('hidden'));
+    } catch (err) { btnFs.classList.add('hidden'); }
+  });
 
   // ════════════════════════════════════════════════
   //  SCHERMATA INIZIALE
