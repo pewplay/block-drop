@@ -2,7 +2,7 @@
   "$schema": "https://raw.githubusercontent.com/pewplay/pewplay/main/schema/game.schema.json",
   "title": "Block Drop",
   "description": "Drop and rotate falling blocks to clear rows: Marathon, Sprint and Ultra, or a versus that sends garbage to the computer, a friend or online.",
-  "about": "Block Drop is a falling-blocks puzzle with a clean, modern look. Shapes made of four squares fall one at a time into a well ten columns wide, and you slide and rotate them so they fit together. Every time a horizontal row is completely filled it disappears, and everything above it drops down. A ghost outline shows where the piece will land, the next pieces are always visible, and you can put one piece on hold to swap it in later.\n\nPlay alone in three modes: Marathon to last as long as you can while the speed rises every ten lines, Sprint to clear forty lines in the fastest time, or Ultra to score as much as possible in two minutes. Your best result in each mode is saved.\n\nOr play a versus with two wells side by side. Clearing two or more rows at once sends garbage rows with a single gap into your rival's well, and rows you clear also cancel the garbage that is coming your way. Whoever stacks up to the top loses the round; the match is best of three. Challenge the computer at Easy, Normal or Hard, play a friend on the same keyboard or phone, or play online with a code or a quick match. The game follows the light or dark theme of the site, and on phones each player gets big on-screen buttons.",
+  "about": "Block Drop is a falling-blocks puzzle in warm cream, teal and coral (deep teal in the dark theme), with the mode top-left, a big scoreboard top-centre and a red fullscreen button top-right. Shapes made of four squares fall one at a time into a well ten columns wide, and you slide and rotate them so they fit together. Every time a horizontal row is completely filled it disappears, and everything above it drops down. A ghost outline shows where the piece will land, the next pieces are always visible, and you can put one piece on hold to swap it in later.\n\nPlay alone in three modes: Marathon to last as long as you can while the speed rises every ten lines, Sprint to clear forty lines in the fastest time, or Ultra to score as much as possible in two minutes. Your best result in each mode is saved.\n\nOr play a versus with two wells side by side. Clearing two or more rows at once sends garbage rows with a single gap into your rival's well, and rows you clear also cancel the garbage that is coming your way. Whoever stacks up to the top loses the round; the match is best of three. Challenge the computer at Easy, Normal or Hard, play a friend on the same keyboard or phone, or play online with a code or a quick match. The game follows the light or dark theme of the site. On touch screens you can swipe to move, tap to rotate and flick down to drop, or use a small ghost pad and DROP/HOLD buttons that stay semitransparent until pressed — in 2 players each side gets its own. Online, a mini ping readout sits bottom-left.",
   "howToPlay": "Move and rotate the falling piece and drop it into place. Fill a whole row from side to side to clear it; the game ends when the pieces stack up to the top. In a versus, clear two or more rows at once to send garbage rows to your rival: the first to top out loses the round, and two rounds win the match.",
   "controls": [
     {
@@ -34,12 +34,12 @@
       "action": "Player 2 in 2 players: move and soft drop, rotate (↑, .), hold (/), hard drop (Enter)"
     },
     {
-      "input": "On-screen buttons",
-      "action": "Pad to move, soft drop and rotate, plus Drop and Hold, on phones and tablets (each player has their own in 2 players)"
+      "input": "Touch pad + DROP / HOLD",
+      "action": "Ghost pad to move, soft drop and rotate, plus DROP and HOLD buttons, on phones and tablets (each player has their own in 2 players); alone or online you can also swipe to move, tap to rotate and flick down to drop"
     },
     {
       "input": "Esc / P",
-      "action": "Pause"
+      "action": "Pause (in fullscreen, Esc first exits fullscreen)"
     }
   ],
   "tips": [
@@ -56,7 +56,7 @@
     },
     {
       "question": "Can I play on a phone?",
-      "answer": "Yes. Big on-screen buttons under or beside the well move, rotate, hold and drop the piece. When you play alone you can also swipe to move, tap to rotate and swipe down to drop."
+      "answer": "Yes. A small ghost pad and DROP/HOLD buttons beside or under the well move, rotate, hold and drop the piece, staying semitransparent until you press them. When you play alone or online you can also swipe to move, tap to rotate and flick down to drop. The red button top-right is fullscreen."
     },
     {
       "question": "How do I play Block Drop online?",
