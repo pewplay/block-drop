@@ -1,9 +1,10 @@
 {
   "$schema": "https://raw.githubusercontent.com/pewplay/pewplay/main/schema/game.schema.json",
   "title": "Block Drop",
-  "description": "Drop and rotate falling blocks to clear rows: Marathon, Sprint and Ultra, or a versus that sends garbage to the computer, a friend or online.",
-  "about": "Block Drop is a falling-blocks puzzle in warm cream, teal and coral (deep teal in the dark theme), with the mode top-left, a big scoreboard top-centre and a red fullscreen button top-right. Shapes made of four squares fall one at a time into a well ten columns wide, and you slide and rotate them so they fit together. Every time a horizontal row is completely filled it disappears, and everything above it drops down. A ghost outline shows where the piece will land, the next pieces are always visible, and you can put one piece on hold to swap it in later.\n\nPlay alone in three modes: Marathon to last as long as you can while the speed rises every ten lines, Sprint to clear forty lines in the fastest time, or Ultra to score as much as possible in two minutes. Your best result in each mode is saved.\n\nOr play a versus with two wells side by side. Clearing two or more rows at once sends garbage rows with a single gap into your rival's well, and rows you clear also cancel the garbage that is coming your way. Whoever stacks up to the top loses the round; the match is best of three. Challenge the computer at Easy, Normal or Hard, play a friend on the same keyboard or phone, or play online with a code or a quick match. The game follows the light or dark theme of the site. On touch screens you can swipe to move, tap to rotate and flick down to drop, or use a small ghost pad and DROP/HOLD buttons that stay semitransparent until pressed — in 2 players each side gets its own. Online, a mini ping readout sits bottom-left.",
-  "howToPlay": "Move and rotate the falling piece and drop it into place. Fill a whole row from side to side to clear it; the game ends when the pieces stack up to the top. In a versus, clear two or more rows at once to send garbage rows to your rival: the first to top out loses the round, and two rounds win the match.",
+  "seoTitle": "Block Drop: Falling Blocks Puzzle, 2 Player",
+  "description": "Block Drop is a free online falling-blocks puzzle: clear rows in Marathon, Sprint or Ultra, or send garbage to a rival in versus.",
+  "about": "Block Drop is a falling-blocks puzzle in warm cream, teal and coral, with the mode top-left and a big scoreboard top-centre. Shapes made of four squares fall one at a time into a well ten columns wide, and you slide and rotate them so they fit together. Every time a horizontal row is completely filled it disappears, and everything above it drops down. A ghost outline shows where the piece will land, the next pieces are always visible, and you can put one piece on hold to swap it in later.\n\nPlay alone in three modes: Marathon to last as long as you can while the speed rises every ten lines, Sprint to clear forty lines in the fastest time, or Ultra to score as much as possible in two minutes. Your best result in each mode is saved.\n\nOr play a versus with two wells side by side. Clearing two or more rows at once sends garbage rows with a single gap into your rival's well, and rows you clear also cancel the garbage that is coming your way. Whoever stacks up to the top loses the round; the match is best of three. Challenge the computer at Easy, Normal or Hard, play a friend on the same keyboard or phone, or play online with a code or a quick match. On touch screens you can swipe to move, tap to rotate and flick down to drop, or use a small ghost pad and DROP/HOLD buttons that stay semitransparent until pressed — in 2 players each side gets its own.",
+  "howToPlay": "In Block Drop, you move and rotate falling shapes to fill complete rows in a well ten columns wide. A full row disappears and everything above it drops down. A ghost outline shows where the piece will land, you can see the next pieces, and you can hold one piece to swap in later. The game ends when the stack reaches the top.\n\nSolo has three modes: Marathon, where speed rises every ten lines, Sprint, a race to clear forty lines, and Ultra, a two-minute score attack. In versus, clearing two or more rows at once sends garbage rows to your rival, and clearing rows cancels incoming garbage. Whoever tops out loses the round, and two rounds win the match against the computer or a friend.",
   "controls": [
     {
       "input": "← / → (A / D)",
@@ -51,12 +52,20 @@
   ],
   "faq": [
     {
+      "question": "How do you play Block Drop?",
+      "answer": "Slide and rotate each falling shape so that it fills gaps and completes horizontal rows. Full rows vanish. Keep the stack low, because the game is over once the pieces pile up to the top of the well."
+    },
+    {
+      "question": "What are the Marathon, Sprint and Ultra modes?",
+      "answer": "Marathon lasts as long as you can survive rising speed. Sprint asks you to clear forty lines in the fastest time. Ultra gives you two minutes to score as much as possible. Each mode saves its best result."
+    },
+    {
       "question": "Is Block Drop free to play?",
       "answer": "Yes. Block Drop is free and runs in your browser with no download or account."
     },
     {
       "question": "Can I play on a phone?",
-      "answer": "Yes. A small ghost pad and DROP/HOLD buttons beside or under the well move, rotate, hold and drop the piece, staying semitransparent until you press them. When you play alone or online you can also swipe to move, tap to rotate and flick down to drop. The red button top-right is fullscreen."
+      "answer": "Yes. A small ghost pad and DROP/HOLD buttons beside or under the well move, rotate, hold and drop the piece, staying semitransparent until you press them. When you play alone or online you can also swipe to move, tap to rotate and flick down to drop."
     },
     {
       "question": "How do I play Block Drop online?",
